@@ -1,0 +1,43 @@
+{
+  "name": "wbcraft-engine",
+  "version": "0.1.0-alpha.2",
+  "description": "Headless WBcraft board engine: items, commands and hand-drawn geometry in Rust/WebAssembly",
+  "type": "module",
+  "main": "./dist/engine.js",
+  "exports": {
+    ".": "./dist/engine.js",
+    "./wasm": "./dist/wbcraft_engine.wasm",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/engine.js",
+    "dist/wbcraft_engine.wasm",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "whiteboard",
+    "canvas",
+    "wasm",
+    "webassembly",
+    "rust",
+    "board",
+    "notes",
+    "flowchart",
+    "wbcraft"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xoxide101/wbcraft.git",
+    "directory": "wasm"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs",
+    "build": "./build.sh"
+  }
+}

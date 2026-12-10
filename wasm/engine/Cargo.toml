@@ -1,0 +1,18 @@
+[package]
+name = "wbcraft-engine"
+version = "0.1.0-alpha.2"
+edition = "2021"
+description = "WBcraft board engine: items, commands, hand-drawn geometry, in Rust/WebAssembly"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WBcraft engine — WASM alpha demo</title>
+<style>
+  :root { --ink:#23262d; --paper:#faf7ee; --line:#cfc7b5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.4 system-ui,sans-serif; color:var(--ink); background:#efeadc; }
+  header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 14px; background:#23262d; color:#f6f1e4; }
+  header strong { margin-right:8px; }
+  button { font:inherit; padding:5px 10px; border:1px solid #6f6656; border-radius:7px; background:#3a352c; color:#f6f1e4; cursor:pointer; }
+  button:hover { background:#4a4438; }
+  #status { margin-left:auto; font-size:13px; color:#c9c0ad; }
+  main { display:flex; gap:14px; padding:14px; align-items:flex-start; flex-wrap:wrap; }
+  canvas { background:var(--paper); border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px rgba(40,30,10,.10); max-width:100%; }
+  pre { flex:1 1 260px; max-width:360px; max-height:540px; overflow:auto; margin:0; padding:10px; background:#fffdf6; border:1px solid var(--line); border-radius:10px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>WBcraft engine</strong> <span style="opacity:.7">WASM alpha 0.1.0</span>
+  <button id="note">Add note</button>
+  <button id="step">Add decision</button>
+  <button id="box">Add box</button>
+  <button id="link">Link last two</button>
+  <button id="fit">Fit</button>
+  <button id="clear">Clear</button>
+  <span id="status">loading wasm…</span>
+</header>
+<main>
+  <canvas id="board" width="760" height="520"></canvas>
+  <pre id="json"></pre>
+</main>
+<script type="module">
+import { loadEngine } from './dist/engine.js';
+
+const canvas = document.querySelector('#board');
+const ctx = canvas.getContext('2d');
+const status = document.querySelector('#status');
+const json = document.querySelector('#json');
+const engine = await loadEngine();
+engine.load({ id: 'demo', name: 'WASM alpha', items: [] });
+let view = { x: 0, y: 0, scale: 1 };
+
+const palette = {
+  yellow: '#fbeea8', pink: '#f7c9d4', blue: '#c8d9f7', green: '#cbe7bd', orange: '#f7d4a8',
+  white: '#fffdf8', mint: '#c9ecd8', lavender: '#dccbf2', peach: '#f8d7bd', sky: '#c6e4f5',
+  rose: '#f6c7c9', lemon: '#f6f0a8', sage: '#d6e5c2', grey: '#dfdbd2',
+};
+
+function addNote(text) {
+  const items = engine.state().items;
+  engine.add({ type: 'note', text, x: 40 + (items.length % 4) * 60, y: 40 + (items.length % 5) * 70, color: 'yellow' });
+}
+function addShape(shape, label) {
+  const items = engine.state().items;
+  engine.add({ type: 'box', shape, label, x: 160 + items.length * 30, y: 120 + (items.length % 3) * 80 });
+}
+function linkLast() {
+  const items = engine.state().items.filter((i) => i.type !== 'arrow');
+  if (items.length < 2) return;
+  engine.apply('add', { type: 'arrow', from: items.at(-2).id, to: items.at(-1).id, line: 'curve', ends: 'one', dash: 'solid' });
+}
+
+function fit() {
+  const { bounds } = engine.scene();
+  if (!bounds) return;
+  const pad = 40;
+  const scale = Math.min((canvas.width - pad * 2) / bounds.w, (canvas.height - pad * 2) / bounds.h, 1.4);
+  view = { scale, x: pad - bounds.x * scale, y: pad - bounds.y * scale };
+  status.textContent = `scale ${scale.toFixed(2)}`;
+}
+
+function draw() {
+  const scene = engine.scene();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.setTransform(view.scale, 0, 0, view.scale, view.x, view.y);
+  for (const it of scene.board.items) {
+    if (it.type === 'note') {
+      ctx.save();
+      ctx.translate(it.x, it.y);
+      ctx.fillStyle = palette[it.color] || palette.yellow;
+      ctx.shadowColor = 'rgba(20,14,4,.18)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 4;
+      ctx.fillRect(0, 0, it.w, it.h);
+      ctx.shadowColor = 'transparent';
+      ctx.fillStyle = '#2b2a24';
+      ctx.font = '17px Georgia, serif';
+      wrap(it.text, 14, 26, it.w - 28, 21);
+      ctx.restore();
+    } else if (it.type === 'box') {
+      ctx.save();
+      ctx.strokeStyle = '#5b5341';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      if (it.shape === 'decision') {
+        ctx.moveTo(it.x + it.w / 2, it.y);
+        ctx.lineTo(it.x + it.w, it.y + it.h / 2);
+        ctx.lineTo(it.x + it.w / 2, it.y + it.h);
+        ctx.lineTo(it.x, it.y + it.h / 2);
+        ctx.closePath();
+      } else if (it.shape === 'terminator') {
+        ctx.roundRect(it.x, it.y, it.w, it.h, it.h / 2);
+      } else {
+        ctx.rect(it.x, it.y, it.w, it.h);
+      }
+      ctx.fillStyle = 'rgba(255,255,255,.5)';
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#2b2a24';
+      ctx.font = '15px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(it.label || '', it.x + it.w / 2, it.y + it.h / 2 + 5);
+      ctx.restore();
+    }
+  }
+  for (const link of scene.links) {
+    ctx.save();
+    ctx.strokeStyle = link.color;
+    ctx.lineWidth = link.width;
+    ctx.setLineDash(link.dashArray ? link.dashArray.split(' ').map(Number) : []);
+    ctx.beginPath();
+    const path = new Path2D(link.curve);
+    ctx.stroke(path);
+    if (link.head) ctx.stroke(new Path2D(link.head));
+    ctx.setLineDash([]);
+    if (link.dot) {
+      ctx.fillStyle = link.color;
+      ctx.beginPath();
+      ctx.arc(link.dot.x, link.dot.y, link.dot.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  status.textContent = `${scene.board.items.length} items · ${scene.links.length} links · wasm ${engine.version}`;
+  json.textContent = JSON.stringify(scene, null, 2);
+}
+
+function wrap(text, x, y, maxWidth, lineHeight) {
+  let line = '';
+  let row = 0;
+  for (const word of String(text).split(/\s+/)) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line, x, y + row * lineHeight);
+      line = word;
+      row += 1;
+    } else {
+      line = test;
+    }
+  }
+  if (line) ctx.fillText(line, x, y + row * lineHeight);
+}
+
+document.querySelector('#note').onclick = () => { addNote('A note from the Rust engine'); draw(); };
+document.querySelector('#step').onclick = () => { addShape('decision', 'Clear?'); draw(); };
+document.querySelector('#box').onclick = () => { addShape('process', 'A step'); draw(); };
+document.querySelector('#link').onclick = () => { linkLast(); draw(); };
+document.querySelector('#fit').onclick = () => { fit(); draw(); };
+document.querySelector('#clear').onclick = () => { engine.apply('clear'); draw(); };
+
+addNote('Hello from WebAssembly');
+addShape('decision', 'Clear?');
+linkLast();
+fit();
+draw();
+</script>
+</body>
+</html>

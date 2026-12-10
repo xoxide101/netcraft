@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>NetCraft — Network Map</title>
+    <meta name="description" content="A live network map: your scan devices as tiles you can move, label and link." />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#3955a3" />
+    <link rel="stylesheet" href="./app.css?v=91" />
+    <link rel="stylesheet" href="./visio.css?v=23" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1c20'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%23ffd166'/%3E%3Crect x='17' y='7' width='8' height='8' fill='%23ef6f6c'/%3E%3Crect x='7' y='17' width='8' height='8' fill='%236fb3ff'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%238ad07a'/%3E%3C/svg%3E" />
+  </head>
+  <body data-surface="white" data-tool="select" data-sheet="base" data-tracing="0" data-film="0">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h1>NetCraft</h1>
+      </div>
+
+      <div class="tools" role="toolbar" aria-label="Tools">
+        <div class="tool-group" role="group" aria-label="Primary tools">
+          <button class="tool" data-tool="select" data-tip="Select & Move (V)" aria-label="Select (V)">
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.4 3.2 14.8 9.2l-4.1 1-2.1 3.9z"/></svg>
+            <span class="tool-label">Select</span>
+          </button>
+          <button class="tool" data-tool="pan" data-tip="Move Canvas (H) — or hold Space" aria-label="Move the board (H)">
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.2 9.6V5.5a1.1 1.1 0 0 1 2.2 0V9M9.4 9V4.7a1.1 1.1 0 0 1 2.2 0V9M11.6 9V6.1a1.1 1.1 0 0 1 2.2 0v5.1c0 2.9-1.7 4.9-4.4 4.9-1.9 0-3-1-4-2.5l-1.1-1.8a1.1 1.1 0 0 1 1.8-1.2l1.3 1.5"/></svg>
+            <span class="tool-label">Hand</span>
+          </button>
+          <span class="fc-legacy-tools" hidden>
+            <button class="tool" data-tool="note" aria-label="New note (N)"></button>
+            <button class="tool" data-tool="write" aria-label="Write on the board (W)"></button>
+            <button class="tool" data-tool="box" aria-label="Draw a box (B)"></button>
+            <button class="tool" data-tool="link" aria-label="Link two things (L)"></button>
+            <button class="tool" data-tool="pen" aria-label="Draw (P)"></button>
+            <button class="tool caret" id="pen-caret" aria-label="Pen type and ink"></button>
+            <button class="tool" data-tool="rule" aria-label="Draw a line"></button>
+            <button class="tool caret" id="rule-caret" aria-label="Line style"></button>
+            <button class="tool" data-tool="eraser" aria-label="Erase ink (E)"></button>
+            <button class="tool" id="flow-btn" aria-label="Shapes"></button>
+            <button class="tool" id="line-btn" aria-label="Link style"></button>
+            <button class="tool" id="color-btn" aria-label="Colour"><span class="color-dot" id="color-dot"></span></button>
+          </span>
+        </div>
+
+        <div class="tool-group" role="group" aria-label="Studio selector" id="fc-header-tabs">
+          <button type="button" class="tool fc-hdr-tab on" data-dock-tab="shapes" aria-pressed="true" aria-label="Shapes" data-tip="Visio Shapes & Stencils"><span class="fc-ht-ico" aria-hidden="true">🔷</span><span class="tool-label">Shapes</span></button>
+          <button type="button" class="tool fc-hdr-tab" data-dock-tab="papers" aria-pressed="false" aria-label="Papers and Materials" data-tip="Post-its, Index Cards, Tracing Paper & Clear Film"><span class="fc-ht-ico" aria-hidden="true">📄</span><span class="tool-label">Papers</span></button>
+          <button type="button" class="tool fc-hdr-tab" data-dock-tab="pens" aria-pressed="false" aria-label="Pens and Tools" data-tip="Pens, Markers, Highlighter, Smudge, Fill & Eraser"><span class="fc-ht-ico" aria-hidden="true">✏️</span><span class="tool-label">Pens</span></button>
+          <button type="button" class="tool fc-hdr-tab" data-dock-tab="colors" aria-pressed="false" aria-label="Colors" data-tip="32 Studio Colours & Colour Wheel"><span class="fc-ht-ico" aria-hidden="true">🎨</span><span class="tool-label">Colors</span></button>
+          <button type="button" class="tool fc-hdr-tab" data-dock-tab="lines" aria-pressed="false" aria-label="Lines and Connectors" data-tip="Connectors & Drawn Lines"><span class="fc-ht-ico" aria-hidden="true">↗</span><span class="tool-label">Lines</span></button>
+          <button type="button" class="tool fc-hdr-tab" data-dock-tab="holder" aria-pressed="false" aria-label="Custom Shape Holder" data-tip="Custom Shape Holder (Saved Objects)"><span class="fc-ht-ico" aria-hidden="true">⭐</span><span class="tool-label">Holder</span></button>
+        </div>
+
+        <div class="tool-group actions" id="selection-tools" role="group" aria-label="Selection actions" hidden>
+          <button class="tool" id="combine" data-tip="Put selected notes in one box (G)" aria-label="Combine selection">
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.6 6.2h8.2v8.2H3.6z"/><path d="M6 6.2V3.6h8.2v8.2h-2.4"/></svg>
+            <span class="tool-label">Combine</span>
+          </button>
+          <button class="tool" id="uncombine" data-tip="Take the notes out of their box (Shift+G)" aria-label="Uncombine selection">
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.6 6h8v8h-8z"/><path d="M12.4 8.6h4M14.4 6.9l1.9 1.7-1.9 1.7"/></svg>
+            <span class="tool-label">Uncombine</span>
+          </button>
+          <button class="tool" id="tidy" data-tip="Line up and sort notes (T)" aria-label="Tidy selection">
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 5.2h12M4 10h7.4M4 14.8h10"/></svg>
+            <span class="tool-label">Tidy</span>
+          </button>
+          <button class="tool" id="duplicate" data-tip="Duplicate selection (Ctrl/Cmd+D)" aria-label="Duplicate selection">
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.6 3.6h8.6v8.6H3.6z"/><path d="M7.8 7.8h8.6v8.6H7.8z"/></svg>
+            <span class="tool-label">Duplicate</span>
+          </button>
+          <button class="tool" id="trace" data-tip="Make a live trace of the selection" aria-label="Trace selection">
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.8 6.4V3.8h2.6M13.6 3.8h2.6v2.6M16.2 13.6v2.6h-2.6M6.4 16.2H3.8v-2.6" stroke-dasharray="2 2"/><path d="M6.6 12.6h6.8"/></svg>
+            <span class="tool-label">Trace</span>
+          </button>
+          <button class="tool" id="fc-adjust-btn" data-tip="Adjust Opacity, Rotation & Blur" aria-label="Adjustments" aria-haspopup="dialog" aria-expanded="false"><span class="fc-btn-ico">✨</span><span class="tool-label">Adjust</span></button>
+          <button class="tool" id="fc-rip-btn" data-tip="Rip or trim Tracing Paper, Clear Film, or Box" aria-label="Rip or trim"><span class="fc-btn-ico">✂</span><span class="tool-label">Rip/Trim</span></button>
+          <button class="tool" id="fc-save-holder-btn" data-tip="Copy selected shape(s) or group to Holder" aria-label="Copy to Holder"><span class="fc-btn-ico">⭐</span><span class="tool-label">Holder</span></button>
+          <button class="tool" data-arrange="align:left" data-tip="Align Left" aria-label="Align Left"><span class="fc-btn-ico">⫷</span><span class="tool-label">Left</span></button>
+          <button class="tool" data-arrange="align:center" data-tip="Align Center" aria-label="Align Center"><span class="fc-btn-ico">⫿</span><span class="tool-label">Center</span></button>
+          <button class="tool" data-arrange="align:top" data-tip="Align Top" aria-label="Align Top"><span class="fc-btn-ico">⊤</span><span class="tool-label">Top</span></button>
+          <button class="tool" data-arrange="align:middle" data-tip="Align Middle" aria-label="Align Middle"><span class="fc-btn-ico">⊟</span><span class="tool-label">Middle</span></button>
+          <button class="tool" data-arrange="dist:h" data-tip="Distribute Horizontally (3+)" aria-label="Distribute Horizontally"><span class="fc-btn-ico">⇔</span><span class="tool-label">Dist H</span></button>
+          <button class="tool" data-arrange="dist:v" data-tip="Distribute Vertically (3+)" aria-label="Distribute Vertically"><span class="fc-btn-ico">⇕</span><span class="tool-label">Dist V</span></button>
+          <button class="tool" data-arrange="match:both" data-tip="Match Size to First Selected" aria-label="Match Size"><span class="fc-btn-ico">⊞</span><span class="tool-label">Size</span></button>
+          <button class="tool danger" id="remove" data-tip="Delete selection (Del)" aria-label="Delete selection">
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.6 6.2h10.8M8 6.2V4.2h4v2M6.2 6.2l.7 9.6h6.2l.7-9.6M8.6 9v4M11.4 9v4"/></svg>
+            <span class="tool-label">Delete</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <label class="field surface-field">
+          <span>Surface</span>
+          <select id="surface-select">
+            <option value="white">White</option>
+            <option value="black">Black</option>
+          </select>
+        </label>
+        <div class="history" role="group" aria-label="Undo and redo">
+          <button class="btn icon" id="undo" data-tip="Undo (Ctrl/Cmd+Z)" aria-label="Undo" disabled><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7.6 4.4 3.6 8.4l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.9 8.4h7.2a4.3 4.3 0 0 1 4.3 4.3v1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="btn icon" id="redo" data-tip="Redo (Ctrl/Cmd+Shift+Z)" aria-label="Redo" disabled><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="m12.4 4.4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.1 8.4H8.9a4.3 4.3 0 0 0-4.3 4.3v1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+        <button class="btn icon" id="fc-layers-btn" data-tip="Layers & Opacity" aria-label="Layers" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.2 17 7l-7 3.8L3 7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m3 10.6 7 3.8 7-3.8M3 14.2 10 18l7-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn icon fc-color-chip-btn" id="fc-color-chip" data-tip="Active Colour Wheel / Picker" aria-label="Active colour picker"></button>
+        <input type="color" id="fc-color-input" value="#1b1a19" hidden aria-label="Choose active colour" />
+        <button class="btn icon" id="insert-image" data-tip="Insert an image file, or drop one on the board" aria-label="Insert image"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3.6 4.8h12.8v10.4H3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4.6 13.2 3.5-3.7 2.7 2.5 2.2-2.2 2.4 2.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.9" cy="8" r="1.3" fill="currentColor"/></svg></button>
+        <button class="btn icon" id="export-png" data-tip="Export the board as a PNG" aria-label="Export board"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.4v8M6.7 8.4 10 11.7l3.3-3.3M4.2 12.4v3.4h11.6v-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn icon" id="more" data-tip="More: brain dump, link an image, help" aria-label="More actions" aria-haspopup="menu" aria-expanded="false">⋯</button>
+      </div>
+    </header>
+
+    <div id="stencil-pop" class="stencil-pop" role="dialog" aria-label="Shape stencil" hidden>
+      <div class="stencil-head">
+        <input id="stencil-search" type="search" placeholder="Search shapes…" autocomplete="off" aria-label="Search shapes" />
+        <button class="btn icon" id="stencil-close" title="Close shapes" aria-label="Close shapes">✕</button>
+      </div>
+      <div class="stencil-grid" id="stencil-grid"></div>
+      <p class="stencil-hint">Click to place, or drag one onto the board. ★ keeps a favourite at the top.</p>
+    </div>
+
+    <div id="color-pop" class="pen-pop color-pop" hidden>
+      <div class="color-head">
+        <span class="color-title">Colour</span>
+        <output id="color-name" class="color-name">Yellow</output>
+      </div>
+      <div class="color-grid" id="colors" role="group" aria-label="Colour"></div>
+    </div>
+
+    <div id="rule-pop" class="pen-pop rule-pop" hidden>
+      <div class="rule-styles" id="rule-styles" role="group" aria-label="Line style">
+        <button type="button" class="rule-style" data-style="straight" aria-pressed="true"><svg viewBox="0 0 58 22" aria-hidden="true" focusable="false"><path d="M4 18 54 4"/></svg>Straight</button>
+        <button type="button" class="rule-style" data-style="squiggle" aria-pressed="false"><svg viewBox="0 0 58 22" aria-hidden="true" focusable="false"><path d="M4 16c7-8 10 6 17-2s10 5 17-2 9 3 16-6"/></svg>Squiggle</button>
+        <button type="button" class="rule-style" data-style="round" aria-pressed="false"><svg viewBox="0 0 58 22" aria-hidden="true" focusable="false"><path d="M4 17c10 0 13-12 25-12s15 10 25 4"/></svg>Flowing</button>
+        <button type="button" class="rule-style" data-style="elbow" aria-pressed="false"><svg viewBox="0 0 58 22" aria-hidden="true" focusable="false"><path d="M4 18h24V4h26"/></svg>Elbow</button>
+      </div>
+      <div class="pen-row" id="rule-inks" role="group" aria-label="Line colour"></div>
+      <div class="pen-row" id="rule-widths" role="group" aria-label="Line width">
+        <button type="button" class="rule-width" data-rule-width="1.6">Thin</button>
+        <button type="button" class="rule-width" data-rule-width="2.6" aria-pressed="true">Regular</button>
+        <button type="button" class="rule-width" data-rule-width="4.6">Bold</button>
+      </div>
+    </div>
+
+    <div id="pen-pop" class="pen-pop" hidden>
+      <div class="pen-row" role="group" aria-label="Pen type">
+        <button class="pen-type" data-pen="pen">Pen</button>
+        <button class="pen-type" data-pen="marker">Marker</button>
+        <button class="pen-type" data-pen="finetip">Fine tip</button>
+        <button class="pen-type" data-pen="highlighter">Highlighter</button>
+      </div>
+      <div class="pen-row" id="inks" role="group" aria-label="Ink colour"></div>
+    </div>
+
+    <main id="stage">
+      <aside id="fc-stencil-dock" class="fc-stencil-dock" aria-label="FlowCraft Studio Panel">
+        <div class="fc-dock-head">
+          <span class="fc-dock-title" id="fc-dock-title">🔷 Shapes</span>
+          <button type="button" id="fc-dock-drag" class="fc-dock-drag" title="Drag to move panel · Click to re-snap to Center-Left" aria-label="Move or re-snap Studio panel">✥</button>
+          <button type="button" id="fc-dock-toggle" class="fc-dock-toggle" aria-expanded="true" title="Minimize Studio panel to left edge" aria-label="Minimize or expand Studio panel">◀</button>
+        </div>
+        <div id="fc-dock-body" class="fc-dock-body"></div>
+      </aside>
+      <aside id="fc-edge-sliders" class="fc-edge-sliders" aria-label="Brush controls and quick tools">
+        <button type="button" id="fc-edge-toggle" class="fc-edge-toggle" aria-expanded="true" title="Minimize brush controls" aria-label="Minimize or expand brush controls">▶</button>
+        <div class="fc-edge-slider-box" title="Brush & Line Size">
+          <span class="fc-edge-lbl" id="fc-size-val">3px</span>
+          <input id="fc-brush-size" class="fc-vslider" type="range" min="1" max="40" value="3" aria-label="Brush size" />
+          <span class="fc-edge-sub">Size</span>
+        </div>
+        <div class="fc-edge-slider-box" title="Brush Opacity">
+          <span class="fc-edge-lbl" id="fc-op-val">100%</span>
+          <input id="fc-brush-opacity" class="fc-vslider" type="range" min="10" max="100" value="100" aria-label="Brush opacity" />
+          <span class="fc-edge-sub">Opac</span>
+        </div>
+        <div class="fc-edge-quick">
+          <button type="button" class="fc-eq-btn" id="fc-edge-colors" title="Open 32 Studio Colours & Inks" aria-label="Open Studio Colours">🎨</button>
+          <button type="button" class="fc-eq-btn" data-edge-tool="lasso" title="Lasso Freehand Select" aria-label="Lasso Select" aria-pressed="false">➰</button>
+          <button type="button" class="fc-eq-btn" data-edge-tool="smudge" title="Smudge / Blend Soft Brush" aria-label="Smudge and Blend" aria-pressed="false">💧</button>
+          <button type="button" class="fc-eq-btn" data-edge-tool="fill" title="Fill / Paint Bucket (Tap shape or note)" aria-label="Fill Bucket" aria-pressed="false">🪣</button>
+          <button type="button" class="fc-eq-btn" data-edge-tool="eyedropper" title="Eyedropper Colour Picker (Tap anything)" aria-label="Eyedropper" aria-pressed="false">💉</button>
+        </div>
+      </aside>
+
+      <div id="fc-layers-pop" class="fc-float-pop" role="dialog" aria-label="Layers" hidden>
+        <div class="fc-pop-head">
+          <span>Layers</span>
+          <button type="button" id="fc-add-layer-btn" class="fc-mini-pill on">＋ Layer</button>
+        </div>
+        <div id="fc-layers-list" class="fc-layers-list"></div>
+      </div>
+
+      <div id="fc-adjust-pop" class="fc-float-pop fc-adjust-pop" role="dialog" aria-label="Selection Adjustments" hidden>
+        <div class="fc-pop-head"><span>✨ Adjustments</span></div>
+        <label class="fc-adj-row"><span>Opacity</span><input id="fc-adj-opacity" type="range" min="10" max="100" value="100" /><b id="fc-adj-op-val">100%</b></label>
+        <label class="fc-adj-row"><span>Rotate</span><input id="fc-adj-rotate" type="range" min="-180" max="180" value="0" /><b id="fc-adj-rot-val">0°</b></label>
+        <label class="fc-adj-row"><span>Blur</span><input id="fc-adj-blur" type="range" min="0" max="12" value="0" /><b id="fc-adj-blur-val">0px</b></label>
+      </div>
+
+      <div id="world">
+        <svg id="grid" aria-hidden="true">
+          <defs>
+            <pattern id="pin-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="1.15"></circle>
+            </pattern>
+          </defs>
+          <rect x="-50000" y="-50000" width="100000" height="100000" fill="url(#pin-dots)"></rect>
+        </svg>
+        <div id="images"></div>
+        <svg id="shapes" aria-hidden="true"></svg>
+        <div id="boxes"></div>
+        <div id="notes"></div>
+        <div id="texts"></div>
+        <svg id="ink" aria-hidden="true"></svg>
+        <svg id="links" aria-hidden="true"></svg>
+      </div>
+      <!-- one group per sheet: its paper tint, then its marks, in sheet order -->
+      <div id="world-sheets">
+        <svg id="preview" aria-hidden="true"></svg>
+      </div>
+      <div id="marquee" hidden></div>
+    </main>
+
+    <nav class="tabbar" aria-label="Boards">
+      <div id="board-tabs" class="tabs" role="tablist"></div>
+      <button class="tab-add" id="new-board" title="Start another board">+</button>
+    </nav>
+
+    <footer class="statusbar">
+      <div class="sheet-group" role="group" aria-label="Paper sheets">
+        <div class="sheet-tabs" id="sheet-tabs" role="tablist" aria-label="Sheets"></div>
+        <button id="new-sheet" title="Add a sheet over the board">+</button>
+        <button class="sheet-eye" data-sheet="tracing" aria-pressed="false" title="Tracing paper on or off" aria-label="Tracing paper on or off"><svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true" focusable="false"><path d="M4.4 2.8h6.9l2.3 2.3v9.9H4.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.4 7.2h4.6M6.4 10h4.6M6.4 12.7h3" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity=".8"/></svg></button>
+        <button class="sheet-eye" data-sheet="film" aria-pressed="false" title="Clear film on or off" aria-label="Clear film on or off"><svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true" focusable="false"><rect x="2.8" y="4.3" width="12.4" height="9.4" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 4.5v9M12.5 4.5v9" fill="none" stroke="currentColor" stroke-width="1.05" opacity=".75"/><path d="M7 9h4" fill="none" stroke="currentColor" stroke-width="1.05" opacity=".55"/></svg></button>
+        <button id="sheet-snapshot" title="Catch what is under this sheet as one picture on the paper" disabled>Snap</button>
+        <button id="sheet-commit" title="Make this sheet's marks permanent on the board" disabled>Commit</button>
+        <button id="sheet-detach" title="Take this sheet off as its own board" disabled>⧉</button>
+      </div>
+      <p id="status" class="status"></p>
+      <span id="zoom-status" class="zoom-status" role="button" tabindex="0" title="The zoom of this board. Press to go back to 100%.">100% · F to fit</span>
+      <span id="live" class="live" data-state="local" title="Local only — run node server.js to share this board">local</span>
+      <div class="zoom-group" role="group" aria-label="Zoom">
+        <button id="zoom-out" title="Zoom out">−</button>
+        <button id="zoom-in" title="Zoom in">+</button>
+        <button id="fit" title="Fit everything on screen (F)">Fit</button>
+      </div>
+    </footer>
+
+    <div id="menu" class="menu" role="menu" aria-label="Actions" hidden></div>
+    <input id="image-input" type="file" accept="image/*" hidden />
+    <input id="shape-image-input" type="file" accept="image/*" hidden />
+    <input id="board-input" type="file" accept="application/json,.json,.vsdx,application/vnd.ms-visio.drawing" hidden />
+
+    <dialog id="visio-dialog">
+      <form method="dialog" id="visio-form">
+        <h2>Choose Visio pages</h2>
+        <p class="muted" id="visio-summary">Pick the pages to bring onto the board.</p>
+        <label class="visio-all"><input type="checkbox" id="visio-all" checked /> All pages</label>
+        <div class="visio-pages" id="visio-pages"></div>
+        <menu>
+          <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn" id="visio-import" value="import">Import selected</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="edit-dialog" class="edit-dialog">
+      <form method="dialog" id="edit-form">
+        <h2 id="edit-title">Edit text</h2>
+        <p class="muted" id="edit-what">Change the words and their look, then save.</p>
+        <div class="rte-bar" role="toolbar" aria-label="Text formatting">
+          <button type="button" class="rte-btn" id="rte-bold" aria-pressed="false" data-tip="Bold"><b>B</b></button>
+          <button type="button" class="rte-btn" id="rte-italic" aria-pressed="false" data-tip="Italic"><i>I</i></button>
+          <button type="button" class="rte-btn" id="rte-underline" aria-pressed="false" data-tip="Underline"><u>U</u></button>
+          <span class="rte-sep" aria-hidden="true"></span>
+          <button type="button" class="rte-btn" data-align="left" aria-pressed="false" data-tip="Align left"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 5h13M3.5 9h8M3.5 13h13M3.5 17h8"/></svg></button>
+          <button type="button" class="rte-btn" data-align="center" aria-pressed="false" data-tip="Centre"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 5h13M6 9h8M3.5 13h13M6 17h8"/></svg></button>
+          <button type="button" class="rte-btn" data-align="right" aria-pressed="false" data-tip="Align right"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 5h13M8.5 9h8M3.5 13h13M8.5 17h8"/></svg></button>
+          <span class="rte-sep" aria-hidden="true"></span>
+          <label class="rte-size" id="rte-list-wrap">List <select id="rte-list" aria-label="List style"></select></label>
+          <span class="rte-sep" aria-hidden="true"></span>
+          <label class="rte-size">Size <select id="rte-size"></select></label>
+          <span class="rte-sep" aria-hidden="true"></span>
+          <div class="rte-inks" id="rte-inks" role="group" aria-label="Text colour"></div>
+        </div>
+        <textarea id="edit-text" rows="9" spellcheck="false" placeholder="Write it here…"></textarea>
+        <div id="edit-rich" class="rte-area" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Box label" hidden></div>
+        <div class="shape-fill" id="shape-fill-row" hidden>
+          <span class="shape-fill-thumb" id="shape-fill-thumb" aria-hidden="true"></span>
+          <div class="shape-fill-copy">
+            <strong>Shape image</strong>
+            <small id="shape-fill-note">No image behind this label.</small>
+          </div>
+          <button type="button" class="btn ghost" id="shape-fill-choose">Choose image…</button>
+          <label class="rte-size">Fit <select id="shape-fill-fit">
+            <option value="fill">Fill (crop)</option>
+            <option value="stretch">Stretch</option>
+            <option value="whole">Whole image</option>
+            <option value="tile">Tile</option>
+            <option value="centre">Centre at size</option>
+          </select></label>
+          <button type="button" class="btn ghost" id="shape-fill-clear">Remove</button>
+        </div>
+        <menu>
+          <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn" id="edit-save" value="save">Save</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="dump-dialog">
+      <form method="dialog" id="dump-form">
+        <h2>Brain dump</h2>
+        <p class="muted">One idea per line. Each line lands on the board as its own note, ready to move.</p>
+        <textarea id="dump-text" rows="10" placeholder="the thing nobody sells&#10;what if the box was the interface&#10;ask the shop about cork samples"></textarea>
+        <menu>
+          <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn" id="dump-add" value="add">Make notes</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="help-dialog">
+      <form method="dialog">
+        <h2>Ways to work</h2>
+        <div class="help-grid">
+          <div>
+            <h3>Notes and writing</h3>
+            <ul>
+              <li><b>N</b> then click: a new note. Double-click a note to write.</li>
+              <li><b>W</b> then click: write straight on the board. Double-click the writing to change it.</li>
+              <li>Select writing with the marquee or a pen loop, then right-click and choose <b>Make it a note</b>.</li>
+              <li>Drag the corner of a note to resize it.</li>
+              <li>Pick a colour, then click notes or shapes to recolour them — or right-click one and choose <b>Colour…</b>.</li>
+              <li>Click text once to change it in place: the small bar above it (in the NetCraft panel, under the state line) does <b>bold, italic, underline, alignment and ink</b>. <b>Select words first</b> to format just those words — in the bar or in the dialog — and the rest keeps its own style. <b>Shift+Enter</b> starts a new line; right-click and choose <b>Edit in dialog…</b> for a bigger box with sizes and <b>lists</b> (bullets, 1. 2. 3., a. b. c., A. B. C., i. ii. iii., I. II. III. or 01. 02. 03.).</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Pens and paper</h3>
+            <ul>
+              <li><b>P</b> draws; the pen menu picks <b>pen, marker, fine tip or highlighter</b> and its ink.</li>
+              <li><b>E</b> erases ink: drag across a stroke to lift it.</li>
+              <li>The <b>line</b> tool draws point to point; its <b>▾</b> picks <b>straight, squiggle, round or elbow</b>, ink and width. Select a line and open the same menu to restyle it after it is drawn.</li>
+              <li><b>Sheet</b> at the bottom left picks where you draw: the board, <b>tracing paper</b>, or <b>clear film</b>. The paper and film start switched <b>off</b>; choose a tab to bring one on. What you add stays on that sheet and is saved with the board.</li>
+              <li>The two sheet icons beside the dropdown switch the <b>tracing paper</b> and the <b>clear film</b> on and off; <b>⧉</b> takes the sheet you are on off as a board of its own. Whatever sheet is showing can be touched — click, drag, resize or delete its notes from any sheet, and draw on it by choosing it in Sheet.</li>
+              <li>Marks stay on their sheet until you commit them. Right-click a sheet tab for <b>Make this sheet permanent</b> (moves the marks to the board), <b>Merge this sheet into one picture</b> (an overlay that the sheet toggle still hides and shows), or <b>Merge this sheet onto the board</b> (one permanent picture). Right-click any selection for <b>Merge into one picture</b>.</li>
+              <li><b>G</b> boxes selected notes, <b>Shift+G</b> takes them back out as free items; <b>B</b> draws a box, <b>L</b> links two things.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Boards and pictures</h3>
+            <ul>
+              <li>The tabs above the status bar are your boards: click one, <b>+</b> adds another.</li>
+              <li><b>⌘/Ctrl+C</b> copies the selection; switch board and <b>⌘/Ctrl+V</b> pastes it there.</li>
+              <li><b>Image</b> inserts a picture; you can also drop one on the board or link a URL.</li>
+              <li>Drag the hatched corner of a note, box or picture to size it — every one keeps its own size. Right-click a selection for <b>Make bigger</b> / <b>Make smaller</b>.</li>
+              <li>Right-click a selection for <b>Bring forward</b> / <b>Send backward</b> / <b>Bring to front</b> / <b>Send to back</b> (<b>Alt+]</b> and <b>Alt+[</b>, add <b>Shift</b> for all the way). Items move within their own kind: pictures, boxes, notes, writing, ink and links each stack together.</li>
+              <li>The <b>⋯</b> menu exports a <b>merged PNG</b> (what is visible), a <b>complete PNG</b> (every layer, including sheets switched off), or SVG; it can also load a <b>sample board</b>, save the board as JSON, open a board or Visio (.vsdx) file, or clear the board. Multi-page Visio drawings ask which pages to import, and keep their styles, rotation, routed connectors, containers and text fields.</li>
+              <li>The <b>Papers</b> tab holds more than paper: along with the sheets there are a <b>ring binder</b>, a <b>spiral notebook</b>, an <b>11″ tablet</b>, and stacks of plain paper, white notepads and binders — all of them ordinary boxes you can write on, label and link.</li>
+              <li><b>Shapes</b> opens a visual stencil: search it, star favourites, then click a tile or drag it onto the board. Under <b>Things</b>, the two <b>Thought bubble</b> shapes draw a cloud with bubbles trailing from a corner; rotate one to aim the tail.</li>
+              <li>Select a link and open <b>Links ▾</b> (or the <b>Lines</b> tab of the Studio panel) to give it a label or symbol, set the label size, or pick <b>No line</b> — the link keeps joining the two things, but only the symbol at its middle shows. Double-click a link to type any label.</li>
+              <li><b>T</b> tidies, <b>F</b> fits, <b>⌘Z</b> undoes anything you did, <b>⌘⇧Z</b> redoes it.</li>
+              <li>On the tracing paper or film, <b>Snap</b> catches what is under the sheet as one picture on the paper, so you can draw over a fixed view. It stays on the paper until you make the sheet permanent or merge it.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted">Works with a mouse and keyboard, a pen, or a finger. The wheel or a pinch zooms; Shift+wheel or two fingers moves the board. Hold the middle button and drag to move the board with a mouse; with a finger or pen, hold still, then drag. A long press on a finger still opens the menu.</p>
+        <menu><button class="btn" value="close">Back to the board</button></menu>
+      </form>
+    </dialog>
+
+    <div class="inline-rte" id="inline-rte" role="toolbar" aria-label="Text formatting" hidden>
+      <button type="button" class="rte-btn" data-inline="bold" aria-pressed="false" data-tip="Bold (Ctrl+B)"><b>B</b></button>
+      <button type="button" class="rte-btn" data-inline="italic" aria-pressed="false" data-tip="Italic (Ctrl+I)"><i>I</i></button>
+      <button type="button" class="rte-btn" data-inline="underline" aria-pressed="false" data-tip="Underline (Ctrl+U)"><u>U</u></button>
+      <span class="rte-sep" aria-hidden="true"></span>
+      <button type="button" class="rte-btn" data-inline-align="left" aria-pressed="false" data-tip="Align left"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 5h13M3.5 9h8M3.5 13h13M3.5 17h8"/></svg></button>
+      <button type="button" class="rte-btn" data-inline-align="center" aria-pressed="false" data-tip="Centre"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 5h13M6 9h8M3.5 13h13M6 17h8"/></svg></button>
+      <button type="button" class="rte-btn" data-inline-align="right" aria-pressed="false" data-tip="Align right"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 5h13M8.5 9h8M3.5 13h13M8.5 17h8"/></svg></button>
+      <span class="rte-sep" aria-hidden="true"></span>
+      <div class="rte-inks" id="inline-inks" role="group" aria-label="Text colour"></div>
+    </div>
+
+    <script type="module" src="./js/app.js?v=232"></script>
+    <script type="module" src="./js/netcraft.js?v=186"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "netcraft",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A live network map of the devices a PluginsCraft scan finds.",
+  "type": "module",
+  "scripts": {
+    "fetch-wiregasm": "node tools/fetch-wiregasm.mjs",
+    "pcap-rows": "node tools/pcap-rows.mjs",
+    "test-pcap": "node tools/make-test-pcap.mjs",
+    "test-facts": "node tools/facts-test.mjs"
+  },
+  "dependencies": {
+    "@goodtools/wiregasm": "^2.1.0",
+    "sql.js": "^1.13.0"
+  }
+}

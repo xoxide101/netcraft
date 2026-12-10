@@ -1,0 +1,15 @@
+NetCraft v186
+
+Built 2026-12-10.
+
+  index.html            netcraft.js v186
+  js/app.js             v232 (commands.js v68)
+  js/commands.js        v68 (a snapshot can come back with its sheets)
+  js/layout.js          v6 (roles, time, gaps, filter, layer path)
+  js/netcraft.js        v186 (the cards follow the filter; the layer path)
+  js/library.js         v1 (a snapshot page)
+  js/pulse.js           v2 (the pulse log)
+  js/rack.js            v1 (U slots and patches)
+
+The filter hides cards, not just list rows. The path System / Room / Rack is
+on the map. A Library page cannot save into another board.

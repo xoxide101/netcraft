@@ -1,0 +1,2417 @@
+/* FlowCraft — Authentic Microsoft Visio / Office Fluent UI Theme */
+body.visio-studio {
+  --vs-blue: #3955a3;
+  --vs-blue-d: #2b4182;
+  --vs-blue-l: #e8eef9;
+  --vs-accent: #0078d4;
+  --vs-ribbon-bg: #f3f2f1;
+  --vs-pane-bg: #faf9f8;
+  --vs-desk: #e6e6e6;
+  --vs-line: #d2d0ce;
+  --vs-line-s: #e1dfdd;
+  --vs-ink: #201f1e;
+  --vs-muted: #605e5c;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+/* 1. Compact Microsoft Office Title Bar (Slim Desktop 32px, Touch 42px — Visio Royal Blue) */
+body.visio-studio header.topbar {
+  background: var(--vs-blue) !important;
+  color: #ffffff !important;
+  border-bottom: none !important;
+  min-height: 32px !important;
+  height: auto !important;
+  padding: 2px 8px !important;
+  gap: 8px;
+  flex-wrap: nowrap !important;
+}
+body.visio-studio.vs-touch header.topbar {
+  min-height: 42px !important;
+  height: auto !important;
+  padding: 4px 10px !important;
+}
+body.visio-studio header.topbar .brand h1 {
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+}
+/* Hide redundant WBCraft tool strip in topbar — Ribbon + Left Shapes pane own all tools cleanly */
+body.visio-studio header.topbar .tools > .tool-group:not(#selection-tools) {
+  display: none !important;
+}
+body.visio-studio header.topbar #selection-tools {
+  display: none !important;
+}
+body.visio-studio header.topbar .tools {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+body.visio-studio header.topbar .top-actions {
+  margin-left: auto;
+  gap: 4px;
+  flex-shrink: 0;
+  flex-wrap: nowrap !important;
+}
+body.visio-studio header.topbar .btn,
+body.visio-studio header.topbar select {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 1px 6px !important;
+  font-size: 11.5px !important;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 4px !important;
+}
+body.visio-studio.vs-touch header.topbar .btn,
+body.visio-studio.vs-touch header.topbar select {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 2px 10px !important;
+  font-size: 12.5px !important;
+}
+body.visio-studio header.topbar .btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+body.visio-studio header.topbar .surface-field {
+  display: none !important;
+}
+body.visio-studio header.topbar select option {
+  color: #201f1e;
+  background: #ffffff;
+}
+
+/* Hide duplicate right-side Undo/Redo/Export/Save — they now live in the customizable upper-left Office QAT */
+body.visio-studio header.topbar .top-actions #undo,
+body.visio-studio header.topbar .top-actions #redo,
+body.visio-studio header.topbar .top-actions #export-png,
+body.visio-studio header.topbar .top-actions #save-board {
+  display: none !important;
+}
+
+/* Microsoft Office Quick Access Toolbar (QAT) in upper-left beside logo */
+#vs-qat {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 6px;
+  margin-left: 2px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  position: relative;
+  flex-shrink: 0;
+}
+.vs-qat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.vs-qat-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+.vs-qat-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.visio-studio.vs-touch .vs-qat-btn {
+  width: 32px;
+  height: 32px;
+}
+body.visio-studio.vs-touch .vs-qat-btn svg {
+  width: 17px;
+  height: 17px;
+}
+.vs-qat-caret {
+  width: 18px;
+  font-size: 11px;
+  font-weight: 700;
+}
+#vs-qat-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  min-width: 228px;
+  max-height: 340px;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #201f1e;
+  border: 1px solid var(--vs-line);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  padding: 5px;
+  z-index: 95;
+}
+#vs-qat-menu[hidden] { display: none !important; }
+body[data-surface="black"] #vs-qat-menu {
+  background: #252423;
+  color: #f3f2f1;
+  border-color: #3b3a39;
+}
+.vs-qat-menu-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vs-blue);
+  padding: 4px 8px 6px;
+  border-bottom: 1px solid var(--vs-line-s);
+  margin-bottom: 4px;
+}
+body[data-surface="black"] .vs-qat-menu-title { color: #77b5fe; border-bottom-color: #3b3a39; }
+.vs-qat-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.vs-qat-opt:hover {
+  background: var(--vs-blue-l);
+  color: var(--vs-blue);
+}
+body[data-surface="black"] .vs-qat-opt:hover {
+  background: #323130;
+  color: #77b5fe;
+}
+.vs-qat-chk {
+  width: 14px;
+  font-weight: 700;
+  color: var(--vs-blue);
+}
+.vs-tm-pin {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.55;
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+.vs-tm-pin:hover,
+.vs-tm-pin.on {
+  opacity: 1;
+  background: rgba(57, 85, 163, 0.14);
+}
+@media (max-width: 680px) {
+  #vs-qat .vs-qat-btn:not(.vs-qat-caret):nth-child(n+4) {
+    display: none;
+  }
+}
+
+/* Office "Tell me what you want to do" Quick-Search Pill */
+#vs-tellme-wrap {
+  position: relative;
+  flex: 1;
+  max-width: 340px;
+  min-width: 110px;
+  margin: 0 auto;
+}
+#vs-tellme {
+  width: 100%;
+  height: 23px;
+  padding: 0 10px 0 26px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: background 0.12s, border-color 0.12s;
+}
+#vs-tellme::placeholder {
+  color: rgba(255, 255, 255, 0.78);
+}
+#vs-tellme:focus {
+  background: #ffffff;
+  color: #201f1e;
+  border-color: #ffffff;
+}
+#vs-tellme:focus::placeholder {
+  color: #605e5c;
+}
+body.visio-studio.vs-touch #vs-tellme {
+  height: 32px;
+  font-size: 12.5px;
+}
+#vs-tellme-ico {
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  fill: none;
+  stroke-width: 1.8;
+}
+#vs-tellme-wrap:focus-within #vs-tellme-ico {
+  stroke: var(--vs-blue);
+}
+#vs-tellme-pop {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #201f1e;
+  border: 1px solid var(--vs-line);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  z-index: 90;
+  padding: 4px;
+}
+#vs-tellme-pop[hidden] { display: none !important; }
+body[data-surface="black"] #vs-tellme-pop {
+  background: #252423;
+  color: #f3f2f1;
+  border-color: #3b3a39;
+}
+.vs-tm-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.vs-tm-item:hover,
+.vs-tm-item.active {
+  background: var(--vs-blue-l);
+  color: var(--vs-blue);
+}
+body[data-surface="black"] .vs-tm-item:hover,
+body[data-surface="black"] .vs-tm-item.active {
+  background: #323130;
+  color: #77b5fe;
+}
+.vs-tm-cat {
+  font-size: 10px;
+  opacity: 0.65;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+body.visio-studio.vs-touch .vs-tm-item {
+  padding: 10px 10px;
+  font-size: 13.5px;
+}
+
+/* Crisp Circular TOUCH Toggle Button in Titlebar */
+#vs-touch-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px 0 5px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, box-shadow 0.14s;
+  flex-shrink: 0;
+}
+#vs-touch-toggle .vs-touch-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.6px solid rgba(255, 255, 255, 0.85);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s, transform 0.14s;
+}
+#vs-touch-toggle .vs-touch-dot::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+}
+#vs-touch-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+#vs-touch-toggle.on {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--vs-blue);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+}
+#vs-touch-toggle.on .vs-touch-dot {
+  border-color: var(--vs-blue);
+  background: var(--vs-blue);
+}
+#vs-touch-toggle.on .vs-touch-dot::after {
+  background: #ffffff;
+}
+body.visio-studio.vs-touch #vs-touch-toggle {
+  height: 32px;
+  padding: 0 11px 0 6px;
+  font-size: 11.5px;
+}
+body.visio-studio.vs-touch #vs-touch-toggle .vs-touch-dot {
+  width: 16px;
+  height: 16px;
+}
+
+/* 2. Authentic Microsoft Office Menu Bar + Ribbon Bar (No scrollbars — sleek < > scroll chevrons) */
+#vs-ribbon-shell {
+  background: var(--vs-ribbon-bg);
+  border-bottom: 1px solid var(--vs-line);
+  color: var(--vs-ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  user-select: none;
+  z-index: 22;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+body[data-surface="black"] #vs-ribbon-shell {
+  background: #252423;
+  border-color: #3b3a39;
+  color: #f3f2f1;
+}
+
+#vs-tabbar-wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: var(--vs-blue);
+}
+#vs-tabbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 0 8px;
+  background: var(--vs-blue);
+  height: 26px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#vs-tabbar::-webkit-scrollbar { display: none; }
+body.visio-studio.vs-touch #vs-tabbar {
+  height: 36px;
+  gap: 3px;
+}
+.vs-tab {
+  border: none;
+  border-radius: 4px 4px 0 0;
+  padding: 4px 11px 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+body.visio-studio.vs-touch .vs-tab {
+  padding: 8px 14px 9px;
+  font-size: 13.5px;
+}
+.vs-tab:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+.vs-tab.is-file {
+  background: #2b4182;
+  font-weight: 600;
+  margin-right: 3px;
+}
+.vs-tab.on {
+  background: var(--vs-ribbon-bg);
+  color: var(--vs-blue);
+  font-weight: 600;
+}
+body[data-surface="black"] .vs-tab.on {
+  background: #252423;
+  color: #77b5fe;
+}
+.vs-tab-spacer { flex: 1; min-width: 6px; }
+.vs-tab-collapse {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.vs-tab-collapse:hover { color: #fff; }
+body.visio-studio.vs-touch .vs-tab-collapse {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* Ribbon Scroll Wrapper + < > Chevron Paddles (zero scrollbars!) */
+#vs-ribbon-wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+#vs-ribbon-wrap[hidden] { display: none !important; }
+
+#vs-ribbon {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 3px 6px 2px;
+  min-height: 62px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#vs-ribbon::-webkit-scrollbar { display: none; }
+body.visio-studio.vs-touch #vs-ribbon {
+  padding: 5px 8px 4px;
+  min-height: 86px;
+}
+
+.vs-scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  border: none;
+  background: linear-gradient(90deg, var(--vs-ribbon-bg) 72%, rgba(243, 242, 241, 0.85));
+  color: var(--vs-blue);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 4;
+  flex-shrink: 0;
+  padding: 0;
+  transition: background 0.12s, color 0.12s;
+}
+.vs-scroll-btn.prev {
+  border-right: 1px solid var(--vs-line);
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.07);
+}
+.vs-scroll-btn.next {
+  border-left: 1px solid var(--vs-line);
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.07);
+}
+.vs-scroll-btn:hover {
+  background: var(--vs-blue-l);
+}
+.vs-scroll-btn[hidden] { display: none !important; }
+body[data-surface="black"] .vs-scroll-btn {
+  background: #252423;
+  color: #77b5fe;
+  border-color: #3b3a39;
+}
+body[data-surface="black"] .vs-scroll-btn:hover {
+  background: #323130;
+}
+body.visio-studio.vs-touch .vs-scroll-btn {
+  width: 34px;
+  font-size: 21px;
+}
+.vs-tab-scroll {
+  width: 24px;
+  border: none;
+  background: var(--vs-blue-d);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+.vs-tab-scroll:hover { background: #1e3166; }
+.vs-tab-scroll[hidden] { display: none !important; }
+body.visio-studio.vs-touch .vs-tab-scroll { width: 32px; font-size: 18px; }
+
+.vs-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 7px;
+  border-right: 1px solid var(--vs-line);
+  flex-shrink: 0;
+}
+body.visio-studio.vs-touch .vs-group {
+  padding: 0 11px;
+}
+.vs-group:first-child { padding-left: 3px; }
+.vs-group:last-child { border-right: none; }
+body[data-surface="black"] .vs-group { border-color: #3b3a39; }
+
+.vs-group-btns {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+}
+body.visio-studio.vs-touch .vs-group-btns { gap: 4px; }
+.vs-group-lbl {
+  font-size: 9.5px;
+  text-align: center;
+  color: var(--vs-muted);
+  margin-top: 1px;
+  letter-spacing: 0.01em;
+}
+body.visio-studio.vs-touch .vs-group-lbl { font-size: 10.5px; margin-top: 2px; }
+body[data-surface="black"] .vs-group-lbl { color: #a19f9d; }
+
+/* Large Office Ribbon Button (Slim Desktop vs. Spacious Touch) */
+.vs-rbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 40px;
+  height: 44px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+body.visio-studio.vs-touch .vs-rbtn {
+  min-width: 56px;
+  height: 64px;
+  padding: 5px 8px;
+  gap: 4px;
+}
+.vs-rbtn:hover {
+  background: #ffffff;
+  border-color: #c8c6c4;
+}
+body[data-surface="black"] .vs-rbtn:hover {
+  background: #323130;
+  border-color: #484644;
+}
+.vs-rbtn.on {
+  background: var(--vs-blue-l);
+  border-color: #9cb2e0;
+  color: var(--vs-blue);
+}
+.vs-rbtn.primary {
+  background: var(--vs-blue);
+  border-color: var(--vs-blue-d);
+  color: #ffffff;
+}
+.vs-rbtn.primary:hover {
+  background: var(--vs-blue-d);
+}
+.vs-rbtn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+body.visio-studio.vs-touch .vs-rbtn svg {
+  width: 22px;
+  height: 22px;
+}
+.vs-rlbl {
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+body.visio-studio.vs-touch .vs-rlbl { font-size: 11.5px; }
+
+/* Compact 2-row stacked Office buttons */
+.vs-stack {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2px;
+}
+.vs-sbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+body.visio-studio.vs-touch .vs-sbtn {
+  height: 30px;
+  padding: 0 9px;
+  gap: 6px;
+  font-size: 12px;
+}
+.vs-sbtn:hover {
+  background: #ffffff;
+  border-color: #c8c6c4;
+}
+body[data-surface="black"] .vs-sbtn:hover {
+  background: #323130;
+  border-color: #484644;
+}
+.vs-sbtn.on {
+  background: var(--vs-blue-l);
+  border-color: #9cb2e0;
+  color: var(--vs-blue);
+}
+.vs-sbtn svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.visio-studio.vs-touch .vs-sbtn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Office Shape Styles Gallery inside Home Ribbon */
+.vs-style-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 38px);
+  grid-template-rows: repeat(2, 20px);
+  gap: 3px;
+  padding: 2px 3px;
+  background: #ffffff;
+  border: 1px solid #d2d0ce;
+  border-radius: 4px;
+}
+body.visio-studio.vs-touch .vs-style-gallery {
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(2, 28px);
+  gap: 4px;
+}
+body[data-surface="black"] .vs-style-gallery {
+  background: #1b1a19;
+  border-color: #3b3a39;
+}
+.vs-style-chip {
+  border-radius: 3px;
+  border: 1.8px solid;
+  font-size: 9.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.vs-style-chip:hover {
+  outline: 2px solid var(--vs-blue);
+  outline-offset: 1px;
+}
+
+.vs-theme-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  border: 1px solid #d2d0ce;
+  background: #ffffff;
+  color: #201f1e;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body[data-surface="black"] .vs-theme-btn {
+  background: #1b1a19;
+  border-color: #3b3a39;
+  color: #f3f2f1;
+}
+.vs-theme-btn:hover { border-color: var(--vs-blue); }
+.vs-theme-swatch {
+  width: 38px;
+  height: 20px;
+  border-radius: 3px;
+  border: 2px solid;
+}
+
+/* 3. Clean Seamless Infinite Canvas by default; Office Desk + Page Sheet only when View -> Page Sheet is ON */
+body.visio-studio[data-surface="white"] #stage {
+  background: #ffffff !important;
+}
+body.visio-studio.vs-has-page[data-surface="white"] #stage {
+  background: var(--vs-desk) !important;
+}
+#vs-page-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #ffffff;
+  border: 1px solid #c8c6c4;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  z-index: 0;
+}
+body[data-surface="black"] #vs-page-sheet {
+  background: #1b1a19;
+  border-color: #3b3a39;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Crisp Visio Vector Typography, Line Breaks & Exact Centering on Flow Shapes */
+body.visio-studio .box.flow:not(.container) .box-label {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif !important;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  box-sizing: border-box !important;
+  padding: 6px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1.24 !important;
+  white-space: pre-wrap !important;
+}
+body.visio-studio .box.container .box-label,
+body.visio-studio .box.flow.container .box-label {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif !important;
+  white-space: nowrap !important;
+  top: -13px !important;
+  left: 14px !important;
+  right: auto !important;
+  bottom: auto !important;
+  padding: 2px 10px !important;
+  background: #ffffff !important;
+  border-radius: 999px !important;
+}
+body.visio-studio[data-surface="black"] .box.container .box-label,
+body.visio-studio[data-surface="black"] .box.flow.container .box-label {
+  background: #252423 !important;
+  color: #f3f2f1 !important;
+}
+body.visio-studio .box.flow[data-shape="terminator"] .box-label {
+  padding: 6px 22px !important;
+}
+body.visio-studio .box.flow[data-shape="decision"] .box-label {
+  padding: 14px 26px !important;
+}
+body.visio-studio .box.flow[data-shape="data"] .box-label {
+  padding: 6px 24px !important;
+}
+body.visio-studio .box.flow[data-shape="database"] .box-label {
+  padding: 16px 12px 8px !important;
+}
+body.visio-studio #shapes path,
+body.visio-studio #links path,
+body.visio-studio .link-label-g rect {
+  filter: none !important;
+  vector-effect: non-scaling-stroke;
+}
+body.visio-studio .box,
+body.visio-studio .box-label,
+body.visio-studio .note {
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 4. Authentic Docked Left Visio "Shapes" Stencil Pane (Slim Desktop vs. Touch) */
+body.visio-studio .fc-stencil-dock:not(.collapsed):not([data-floating="1"]) {
+  top: 20px !important;
+  left: 20px !important;
+  bottom: 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  width: 204px !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-right: 1px solid var(--vs-line) !important;
+  background: var(--vs-pane-bg) !important;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05) !important;
+  backdrop-filter: none !important;
+}
+body.visio-studio.vs-touch .fc-stencil-dock:not(.collapsed):not([data-floating="1"]) {
+  width: 252px !important;
+}
+body.visio-studio[data-surface="black"] .fc-stencil-dock:not(.collapsed):not([data-floating="1"]) {
+  background: #1f1e1d !important;
+  border-right-color: #3b3a39 !important;
+}
+body.visio-studio .fc-dock-tile {
+  border-radius: 4px !important;
+  background: #ffffff !important;
+  border-color: #e1dfdd !important;
+  font-weight: 500 !important;
+  padding: 5px 4px !important;
+  font-size: 10.5px !important;
+}
+body.visio-studio.vs-touch .fc-dock-tile {
+  padding: 10px 6px !important;
+  font-size: 12px !important;
+  min-height: 62px !important;
+}
+body.visio-studio[data-surface="black"] .fc-dock-tile {
+  background: #252423 !important;
+  border-color: #3b3a39 !important;
+}
+body.visio-studio .fc-dock-tile:hover {
+  border-color: var(--vs-blue) !important;
+  background: var(--vs-blue-l) !important;
+}
+body.visio-studio .fc-dock-tile svg {
+  stroke: var(--vs-blue);
+  fill: #edf2fa;
+}
+body.visio-studio .fc-pack-tab {
+  font-size: 10.5px !important;
+  padding: 3px 7px !important;
+}
+body.visio-studio.vs-touch .fc-pack-tab {
+  font-size: 12.5px !important;
+  padding: 7px 11px !important;
+}
+body.visio-studio .fc-pack-tab.on {
+  background: var(--vs-blue) !important;
+  border-color: var(--vs-blue) !important;
+}
+
+/* 5. Live Rulers */
+#vs-ruler-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  z-index: 16;
+  background: #edebe9;
+  border-right: 1px solid #c8c6c4;
+  border-bottom: 1px solid #c8c6c4;
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #605e5c;
+  pointer-events: none;
+}
+#vs-ruler-h {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  height: 20px;
+  z-index: 15;
+  border-bottom: 1px solid #c8c6c4;
+  pointer-events: none;
+}
+#vs-ruler-v {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 20px;
+  z-index: 15;
+  border-right: 1px solid #c8c6c4;
+  pointer-events: none;
+}
+body[data-surface="black"] #vs-ruler-corner {
+  background: #252423;
+  border-color: #3b3a39;
+  color: #a19f9d;
+}
+body[data-surface="black"] #vs-ruler-h,
+body[data-surface="black"] #vs-ruler-v {
+  border-color: #3b3a39;
+}
+
+/* 6. Right Visio Task Pane (Format Shape / Shape Data / Minimap) */
+#vs-right-pane {
+  position: absolute;
+  top: 20px;
+  right: 52px;
+  bottom: 0;
+  width: 244px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: var(--vs-pane-bg);
+  border-left: 1px solid var(--vs-line);
+  border-right: 1px solid var(--vs-line);
+  box-shadow: -2px 0 12px rgba(0, 0, 0, 0.08);
+  color: #201f1e;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+#vs-right-pane[hidden] { display: none !important; }
+body[data-surface="black"] #vs-right-pane {
+  background: #1f1e1d;
+  border-color: #3b3a39;
+  color: #f3f2f1;
+}
+.vs-rp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vs-blue);
+}
+body[data-surface="black"] .vs-rp-head { color: #77b5fe; }
+.vs-rp-tabs { display: flex; gap: 4px; }
+.vs-rp-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vs-pos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.vs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.vs-num,
+.vs-data-val {
+  width: 100%;
+  padding: 4px 7px;
+  border-radius: 4px;
+  border: 1px solid #c8c6c4;
+  background: #ffffff;
+  color: #201f1e;
+  font-size: 12px;
+  box-sizing: border-box;
+  user-select: text;
+}
+body[data-surface="black"] .vs-num,
+body[data-surface="black"] .vs-data-val {
+  background: #252423;
+  border-color: #484644;
+  color: #f3f2f1;
+}
+.vs-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.vs-data-list { display: flex; flex-direction: column; gap: 5px; }
+.vs-data-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+.vs-data-add {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(128, 128, 128, 0.22);
+}
+.vs-minimap {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid #c8c6c4;
+  cursor: crosshair;
+}
+
+/* 7. Streamlined Microsoft Visio / Office Bottom Page Tabs & Status Bar */
+body.visio-studio .tabbar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #edebe9 !important;
+  border-top: 1px solid var(--vs-line) !important;
+  min-height: 27px !important;
+  height: 27px;
+  padding: 0 8px !important;
+  overflow: hidden;
+}
+body.visio-studio.vs-touch .tabbar {
+  min-height: 36px !important;
+  height: 36px;
+  padding: 0 10px !important;
+}
+body.visio-studio[data-surface="black"] .tabbar {
+  background: #1f1e1d !important;
+  border-top-color: #3b3a39 !important;
+}
+
+/* Excel / Visio Style Page Tabs */
+body.visio-studio .tabbar .tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+body.visio-studio .tabbar .tabs::-webkit-scrollbar { display: none; }
+body.visio-studio .tabbar .tab {
+  height: 100% !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-bottom: 2px solid transparent !important;
+  background: transparent !important;
+  color: #605e5c !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  padding: 0 11px !important;
+  box-shadow: none !important;
+  transition: background 0.1s, color 0.1s;
+}
+body.visio-studio .tabbar .tab:hover {
+  background: rgba(255, 255, 255, 0.55) !important;
+  color: #201f1e !important;
+}
+body.visio-studio .tabbar .tab.active,
+body.visio-studio .tabbar .tab[aria-selected="true"] {
+  background: #ffffff !important;
+  color: var(--vs-blue) !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--vs-blue) !important;
+}
+body.visio-studio[data-surface="black"] .tabbar .tab {
+  color: #a19f9d !important;
+  border-right-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.visio-studio[data-surface="black"] .tabbar .tab:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #f3f2f1 !important;
+}
+body.visio-studio[data-surface="black"] .tabbar .tab.active,
+body.visio-studio[data-surface="black"] .tabbar .tab[aria-selected="true"] {
+  background: #2b2a29 !important;
+  color: #77b5fe !important;
+  border-bottom-color: #77b5fe !important;
+}
+body.visio-studio .tabbar .tab-add {
+  width: 22px !important;
+  height: 20px !important;
+  border-radius: 4px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #605e5c !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+}
+body.visio-studio .tabbar .tab-add:hover {
+  background: rgba(0, 0, 0, 0.07) !important;
+  color: var(--vs-blue) !important;
+}
+body.visio-studio[data-surface="black"] .tabbar .tab-add {
+  color: #c8c6c4 !important;
+}
+body.visio-studio.vs-touch .tabbar .tab {
+  font-size: 13px !important;
+  padding: 0 14px !important;
+}
+body.visio-studio.vs-touch .tabbar .tab-add {
+  width: 30px !important;
+  height: 28px !important;
+}
+
+/* White / Black Board Surface Segmented Switch right next to Board on the bottom bar */
+#vs-surface-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 2px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+body[data-surface="black"] #vs-surface-toggle {
+  background: rgba(255, 255, 255, 0.08);
+}
+.vs-surf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px !important;
+  min-height: 20px !important;
+  padding: 0 7px !important;
+  border-radius: 3px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #605e5c !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+.vs-surf-btn .vs-surf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+}
+.vs-surf-btn[data-surf="white"] .vs-surf-dot { background: #ffffff; }
+.vs-surf-btn[data-surf="black"] .vs-surf-dot { background: #1b1a19; border-color: rgba(255, 255, 255, 0.45); }
+.vs-surf-btn.on {
+  background: #ffffff !important;
+  color: var(--vs-blue) !important;
+  border-color: #d2d0ce !important;
+}
+body[data-surface="black"] .vs-surf-btn {
+  color: #a19f9d !important;
+}
+body[data-surface="black"] .vs-surf-btn.on {
+  background: #323130 !important;
+  color: #77b5fe !important;
+  border-color: #484644 !important;
+}
+body.visio-studio.vs-touch .vs-surf-btn {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 9px !important;
+  font-size: 12px !important;
+}
+
+/* Sheet Overlay Switcher cleanly docked on the right side of the Page Tabs bar */
+body.visio-studio .tabbar .sheet-group {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-left: 8px;
+  border-left: 1px solid var(--vs-line);
+  flex-shrink: 0;
+}
+body.visio-studio[data-surface="black"] .tabbar .sheet-group {
+  border-left-color: #3b3a39;
+}
+body.visio-studio .tabbar .sheet-tabs {
+  display: inline-flex;
+  gap: 2px;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 2px;
+  border-radius: 4px;
+}
+body.visio-studio[data-surface="black"] .tabbar .sheet-tabs {
+  background: rgba(255, 255, 255, 0.06);
+}
+body.visio-studio .tabbar .sheet-tab,
+body.visio-studio .tabbar .sheet-group button {
+  height: 20px !important;
+  min-height: 20px !important;
+  padding: 0 7px !important;
+  border-radius: 3px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #605e5c !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+body.visio-studio .tabbar .sheet-tab.active,
+body.visio-studio .tabbar .sheet-tab[aria-selected="true"] {
+  background: #ffffff !important;
+  color: var(--vs-blue) !important;
+  font-weight: 600 !important;
+  border-color: #d2d0ce !important;
+  opacity: 1 !important;
+}
+body.visio-studio .tabbar .sheet-tab.off {
+  opacity: 0.45;
+}
+body.visio-studio .tabbar .sheet-tab.off:hover {
+  opacity: 0.85;
+}
+body.visio-studio[data-surface="black"] .tabbar .sheet-tab,
+body.visio-studio[data-surface="black"] .tabbar .sheet-group button {
+  color: #a19f9d !important;
+}
+body.visio-studio[data-surface="black"] .tabbar .sheet-tab.active,
+body.visio-studio[data-surface="black"] .tabbar .sheet-tab[aria-selected="true"] {
+  background: #323130 !important;
+  color: #77b5fe !important;
+  border-color: #484644 !important;
+}
+body.visio-studio .tabbar .sheet-eye[aria-pressed="true"] {
+  background: var(--vs-blue-l) !important;
+  color: var(--vs-blue) !important;
+  border-color: #9cb2e0 !important;
+}
+body.visio-studio .tabbar #sheet-snapshot[disabled],
+body.visio-studio .tabbar #sheet-detach[disabled] {
+  display: none !important;
+}
+body.visio-studio.vs-touch .tabbar .sheet-tab,
+body.visio-studio.vs-touch .tabbar .sheet-group button {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 9px !important;
+  font-size: 12px !important;
+}
+
+/* Streamlined Microsoft Office Status Bar */
+body.visio-studio .statusbar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: var(--vs-ribbon-bg) !important;
+  color: #484644 !important;
+  border-top: 1px solid var(--vs-line) !important;
+  min-height: 24px !important;
+  height: 24px;
+  padding: 0 10px !important;
+  font-size: 11px !important;
+}
+body.visio-studio.vs-touch .statusbar {
+  min-height: 34px !important;
+  height: 34px;
+  font-size: 12.5px !important;
+  gap: 10px !important;
+}
+body.visio-studio[data-surface="black"] .statusbar {
+  background: #252423 !important;
+  color: #c8c6c4 !important;
+  border-top-color: #3b3a39 !important;
+}
+
+.vs-sb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: inherit;
+  white-space: nowrap;
+  padding-right: 8px;
+  border-right: 1px solid var(--vs-line);
+}
+body[data-surface="black"] .vs-sb-pill {
+  border-right-color: #3b3a39;
+}
+#vs-page-count {
+  font-weight: 600;
+  color: var(--vs-blue);
+}
+body[data-surface="black"] #vs-page-count {
+  color: #77b5fe;
+}
+body.visio-studio .statusbar #status {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 11px !important;
+  color: var(--vs-muted) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.visio-studio[data-surface="black"] .statusbar #status {
+  color: #a19f9d !important;
+}
+body.visio-studio .statusbar #live {
+  font-size: 9.5px !important;
+  padding: 1px 6px !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  border: 1px solid var(--vs-line) !important;
+  color: var(--vs-muted) !important;
+  letter-spacing: 0.04em;
+}
+body.visio-studio[data-surface="black"] .statusbar #live {
+  border-color: #3b3a39 !important;
+  color: #a19f9d !important;
+}
+#vs-coords {
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  color: var(--vs-muted);
+  padding: 0 8px;
+  border-left: 1px solid var(--vs-line);
+  border-right: 1px solid var(--vs-line);
+  white-space: nowrap;
+}
+body[data-surface="black"] #vs-coords {
+  color: #c8c6c4;
+  border-color: #3b3a39;
+}
+
+.vs-sb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+  border-left: 1px solid var(--vs-line);
+  flex-shrink: 0;
+}
+body[data-surface="black"] .vs-sb-group {
+  border-left-color: #3b3a39;
+}
+@media (max-width: 900px) {
+  #vs-board-fit-group {
+    display: none !important;
+  }
+}
+
+.vs-sb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px !important;
+  padding: 0 7px !important;
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vs-sb-btn:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: var(--vs-blue) !important;
+}
+.vs-sb-btn.on {
+  background: var(--vs-blue-l) !important;
+  color: var(--vs-blue) !important;
+  border-color: #9cb2e0 !important;
+}
+body[data-surface="black"] .vs-sb-btn:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #77b5fe !important;
+}
+body[data-surface="black"] .vs-sb-btn.on {
+  background: rgba(119, 181, 254, 0.16) !important;
+  color: #77b5fe !important;
+  border-color: #4f7ec8 !important;
+}
+body.visio-studio.vs-touch .vs-sb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+  border-left: 1px solid var(--vs-line);
+  flex-shrink: 0;
+}
+body[data-surface="black"] .vs-sb-group {
+  border-left-color: #3b3a39;
+}
+@media (max-width: 900px) {
+  #vs-board-fit-group {
+    display: none !important;
+  }
+}
+
+.vs-sb-btn {
+  height: 28px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+}
+
+/* 8. Visio Dynamic AutoConnect Blue Hover Arrows */
+#vs-autoconnect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 14;
+}
+.vs-ac-btn {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  background: rgba(57, 85, 163, 0.86);
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  opacity: 0.72;
+  transition: opacity 0.12s, transform 0.12s, background 0.12s;
+  padding: 0;
+}
+.vs-ac-btn:hover {
+  opacity: 1;
+  background: var(--vs-accent);
+  transform: scale(1.16);
+}
+body.visio-studio.vs-touch .vs-ac-btn {
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  margin-top: -15px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* 9. Visio Shape Data Graphics Badges Overlay */
+#vs-data-badges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+.vs-dg-pill {
+  position: absolute;
+  transform: translate(-50%, 4px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #9cb2e0;
+  color: #1f2d4a;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.vs-dg-pill.is-yes {
+  background: #e6f4ea;
+  border-color: #107c10;
+  color: #143d18;
+}
+.vs-dg-pill.is-no {
+  background: #fce8e6;
+  border-color: #c53929;
+  color: #4a1410;
+}
+.vs-dg-pill.is-maybe {
+  background: #fff4ce;
+  border-color: #bf9000;
+  color: #423500;
+}
+.vs-dg-pill.is-ctrl {
+  pointer-events: auto;
+  padding: 2px 5px;
+  gap: 4px;
+  background: #ffffff;
+  border: 1.5px solid var(--vs-blue);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+body[data-surface="black"] .vs-dg-pill.is-ctrl {
+  background: #252423;
+  border-color: #77b5fe;
+}
+.vs-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  border: 1px solid #c8c6c4;
+  background: #f3f2f1;
+  color: #201f1e;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+}
+.vs-ctrl-btn:hover {
+  background: var(--vs-blue);
+  border-color: var(--vs-blue);
+  color: #ffffff;
+}
+.vs-ctrl-btn.yes {
+  background: #107c10;
+  border-color: #0b5a0b;
+  color: #ffffff;
+}
+.vs-ctrl-btn.no {
+  background: #c53929;
+  border-color: #9e2a1d;
+  color: #ffffff;
+}
+.vs-ctrl-val {
+  min-width: 24px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 3px;
+}
+.vs-ctrl-val:hover {
+  text-decoration: underline;
+  color: var(--vs-blue);
+}
+body.visio-studio.vs-touch .vs-ctrl-btn {
+  min-width: 26px;
+  height: 26px;
+  font-size: 13px;
+}
+
+/* Focus & Presentation Mode */
+body.visio-studio.vs-focus .fc-stencil-dock,
+body.visio-studio.vs-focus #fc-edge-sliders,
+body.visio-studio.vs-focus #vs-ruler-corner,
+body.visio-studio.vs-focus #vs-ruler-h,
+body.visio-studio.vs-focus #vs-ruler-v {
+  display: none !important;
+}
+#vs-focus-exit {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 30;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--vs-blue);
+  background: rgba(57, 85, 163, 0.92);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+#vs-focus-exit[hidden] { display: none !important; }
+body[data-surface="black"] .vs-dg-pill {
+  background: rgba(31, 30, 29, 0.94);
+  border-color: #4f7ec8;
+  color: #e8eef9;
+}
+
+/* 10. MindManager Enterprise Views (Kanban Board, Gantt Timeline, Hierarchical Outline) */
+#vs-mm-view {
+  position: absolute;
+  inset: 20px 0 0 20px;
+  z-index: 19;
+  background: #f3f2f1;
+  color: #201f1e;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+#vs-mm-view[hidden] { display: none !important; }
+body[data-surface="black"] #vs-mm-view {
+  background: #1b1a19;
+  color: #f3f2f1;
+}
+.vs-mm-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--vs-line);
+  flex-shrink: 0;
+}
+body[data-surface="black"] .vs-mm-bar {
+  background: #252423;
+  border-bottom-color: #3b3a39;
+}
+.vs-mm-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--vs-blue);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body[data-surface="black"] .vs-mm-title { color: #77b5fe; }
+.vs-mm-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vs-mm-body {
+  flex: 1;
+  overflow: auto;
+  padding: 14px;
+}
+
+/* Kanban Board */
+.vs-kanban {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 12px;
+  align-items: start;
+  min-width: 720px;
+}
+.vs-kcol {
+  background: #edebe9;
+  border: 1px solid var(--vs-line);
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 240px;
+}
+body[data-surface="black"] .vs-kcol {
+  background: #252423;
+  border-color: #3b3a39;
+}
+.vs-kcol.drag-over {
+  outline: 2px dashed var(--vs-blue);
+  background: var(--vs-blue-l);
+}
+.vs-kcol-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 4px 6px;
+  border-bottom: 2px solid var(--vs-blue);
+}
+.vs-kcard {
+  background: #ffffff;
+  border: 1px solid #d2d0ce;
+  border-left: 4px solid var(--vs-blue);
+  border-radius: 5px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: grab;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+body[data-surface="black"] .vs-kcard {
+  background: #323130;
+  border-color: #484644;
+}
+.vs-kcard-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.vs-kcard-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 10px;
+}
+.vs-ktag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #edebe9;
+  color: #323130;
+  font-weight: 600;
+}
+body[data-surface="black"] .vs-ktag {
+  background: #484644;
+  color: #f3f2f1;
+}
+.vs-ktag.p1 { background: #fbe5d6; color: #a4262c; }
+.vs-ktag.done { background: #e6f4ea; color: #107c10; }
+.vs-kprog {
+  height: 5px;
+  background: #e1dfdd;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.vs-kprog > i {
+  display: block;
+  height: 100%;
+  background: var(--vs-blue);
+}
+.vs-kcard-acts {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+/* Gantt Chart */
+.vs-gantt {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid var(--vs-line);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 12px;
+}
+body[data-surface="black"] .vs-gantt {
+  background: #252423;
+  border-color: #3b3a39;
+}
+.vs-gantt th,
+.vs-gantt td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--vs-line-s);
+  text-align: left;
+  white-space: nowrap;
+}
+body[data-surface="black"] .vs-gantt th,
+body[data-surface="black"] .vs-gantt td {
+  border-bottom-color: #3b3a39;
+}
+.vs-gantt th {
+  background: #edebe9;
+  font-size: 11px;
+  font-weight: 700;
+  color: #323130;
+}
+body[data-surface="black"] .vs-gantt th {
+  background: #323130;
+  color: #f3f2f1;
+}
+.vs-gantt-track {
+  position: relative;
+  min-width: 340px;
+  height: 22px;
+  background: repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(0,0,0,0.05) 47px, rgba(0,0,0,0.05) 48px);
+  border-radius: 3px;
+}
+.vs-gantt-bar {
+  position: absolute;
+  top: 3px;
+  height: 16px;
+  border-radius: 3px;
+  background: #9cb2e0;
+  overflow: hidden;
+  min-width: 12px;
+}
+.vs-gantt-bar.parent {
+  background: #605e5c;
+  height: 10px;
+  top: 6px;
+}
+.vs-gantt-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--vs-blue);
+}
+.vs-gantt-bar.done > i { background: #107c10; }
+
+/* Hierarchical Outline View */
+.vs-outline {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid var(--vs-line);
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+body[data-surface="black"] .vs-outline {
+  background: #252423;
+  border-color: #3b3a39;
+}
+.vs-ol-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+}
+.vs-ol-row:hover {
+  background: var(--vs-blue-l);
+}
+body[data-surface="black"] .vs-ol-row:hover {
+  background: #323130;
+}
+.vs-ol-lbl {
+  flex: 1;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Visio & Office Template Gallery Grid */
+.vs-tpl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.vs-tpl-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 13px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--vs-line);
+  border-top: 3px solid var(--vs-blue);
+  background: #ffffff;
+  color: #201f1e;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.1s, border-color 0.1s, box-shadow 0.1s;
+}
+.vs-tpl-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--vs-accent);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+body[data-surface="black"] .vs-tpl-card {
+  background: #252423;
+  border-color: #3b3a39;
+  border-top-color: #77b5fe;
+  color: #f3f2f1;
+}
+.vs-tpl-cat {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vs-blue);
+}
+body[data-surface="black"] .vs-tpl-cat { color: #77b5fe; }
+.vs-tpl-name {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.vs-tpl-desc {
+  font-size: 11.5px;
+  color: var(--vs-muted);
+  line-height: 1.35;
+}
+body[data-surface="black"] .vs-tpl-desc { color: #c8c6c4; }
+
+/* 2-Pane Group & Connection Explorer Dialog */
+.vs-explorer {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 12px;
+  height: 100%;
+  min-height: 360px;
+}
+@media (max-width: 720px) {
+  .vs-explorer {
+    grid-template-columns: 1fr;
+  }
+}
+.vs-exp-tree,
+.vs-exp-detail {
+  background: #ffffff;
+  border: 1px solid var(--vs-line);
+  border-radius: 6px;
+  padding: 10px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+body[data-surface="black"] .vs-exp-tree,
+body[data-surface="black"] .vs-exp-detail {
+  background: #252423;
+  border-color: #3b3a39;
+}
+.vs-exp-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.vs-exp-node:hover { background: var(--vs-blue-l); }
+.vs-exp-node.on {
+  background: var(--vs-blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+body[data-surface="black"] .vs-exp-node:hover { background: #323130; }
+.vs-exp-child {
+  padding-left: 22px;
+  font-size: 11.5px;
+}
+.vs-exp-sec {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vs-blue);
+  margin-top: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--vs-line-s);
+}
+body[data-surface="black"] .vs-exp-sec {
+  color: #77b5fe;
+  border-bottom-color: #3b3a39;
+}
+.vs-exp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--vs-line-s);
+  font-size: 12px;
+}
+body[data-surface="black"] .vs-exp-row {
+  border-color: #3b3a39;
+}
+.vs-exp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--vs-line-s);
+}
+
+/* Draggable Connector Endpoint & Move Handles */
+.vs-conn-handle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #0078d4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  cursor: move;
+  pointer-events: auto;
+  z-index: 16;
+  padding: 0;
+  transition: transform 0.1s, background 0.1s;
+}
+.vs-conn-handle:hover {
+  transform: scale(1.25);
+  background: #107c10;
+}
+.vs-conn-handle.mid {
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  margin-top: -8px;
+  border-radius: 4px;
+  background: #3955a3;
+  transform: rotate(45deg);
+}
+.vs-conn-handle.mid:hover {
+  transform: rotate(45deg) scale(1.2);
+}
+body.visio-studio.vs-touch .vs-conn-handle {
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+}
+
+/* Contextual Selection Command HUD (shows what you can & can't do with the selected item) */
+#vs-sel-hud {
+  position: absolute;
+  z-index: 23;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 340px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #9cb2e0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  color: #201f1e;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  pointer-events: auto;
+}
+#vs-sel-hud[hidden] { display: none !important; }
+body[data-surface="black"] #vs-sel-hud {
+  background: rgba(31, 30, 29, 0.96);
+  border-color: #4f7ec8;
+  color: #f3f2f1;
+}
+.vs-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--vs-blue);
+}
+body[data-surface="black"] .vs-hud-head { color: #77b5fe; }
+.vs-hud-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.vs-hud-btn {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  border: 1px solid #d2d0ce;
+  background: #f3f2f1;
+  color: #201f1e;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vs-hud-btn:hover {
+  background: var(--vs-blue-l);
+  border-color: var(--vs-blue);
+  color: var(--vs-blue);
+}
+.vs-hud-btn.on {
+  background: var(--vs-blue);
+  border-color: var(--vs-blue-d);
+  color: #ffffff;
+}
+body[data-surface="black"] .vs-hud-btn {
+  background: #323130;
+  border-color: #484644;
+  color: #f3f2f1;
+}
+.vs-hud-tip {
+  font-size: 10px;
+  color: var(--vs-muted);
+  line-height: 1.25;
+}
+body[data-surface="black"] .vs-hud-tip { color: #c8c6c4; }
+
+/* Excel / Visio Bottom Page Tab Context Menu */
+#vs-tab-menu {
+  position: fixed;
+  z-index: 98;
+  min-width: 204px;
+  background: #ffffff;
+  color: #201f1e;
+  border: 1px solid var(--vs-line);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  padding: 5px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+#vs-tab-menu[hidden] { display: none !important; }
+body[data-surface="black"] #vs-tab-menu {
+  background: #252423;
+  color: #f3f2f1;
+  border-color: #3b3a39;
+}
+.vs-tab-menu-sep {
+  height: 1px;
+  background: var(--vs-line-s);
+  margin: 4px 6px;
+}
+body[data-surface="black"] .vs-tab-menu-sep { background: #3b3a39; }
+
+/* 10b. Interactive YES / NO Boolean Logic Simulator Bar & Live Step Highlight */
+#vs-logic-bar {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: calc(100% - 80px);
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid var(--vs-blue);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  color: #201f1e;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+#vs-logic-bar[hidden] { display: none !important; }
+body[data-surface="black"] #vs-logic-bar {
+  background: rgba(31, 30, 29, 0.96);
+  border-color: #77b5fe;
+  color: #f3f2f1;
+}
+.vs-lg-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--vs-blue);
+  color: #ffffff;
+}
+.vs-lg-step {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.vs-lg-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.vs-lg-btn {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 5px;
+  border: 1px solid #c8c6c4;
+  background: #ffffff;
+  color: #201f1e;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vs-lg-btn:hover { filter: brightness(0.95); }
+.vs-lg-btn.yes {
+  background: #107c10;
+  border-color: #0b5a0b;
+  color: #ffffff;
+}
+.vs-lg-btn.no {
+  background: #c53929;
+  border-color: #9e2a1d;
+  color: #ffffff;
+}
+.vs-lg-btn.next {
+  background: var(--vs-blue);
+  border-color: var(--vs-blue-d);
+  color: #ffffff;
+}
+body.visio-studio.vs-touch .vs-lg-btn {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.vs-lg-trail {
+  width: 100%;
+  font-size: 10.5px;
+  color: var(--vs-muted);
+  border-top: 1px solid var(--vs-line-s);
+  padding-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-surface="black"] .vs-lg-trail {
+  color: #c8c6c4;
+  border-top-color: #3b3a39;
+}
+#vs-logic-ring {
+  position: absolute;
+  pointer-events: none;
+  z-index: 13;
+  border: 3px solid #0078d4;
+  border-radius: 10px;
+  box-shadow: 0 0 0 5px rgba(0, 120, 212, 0.22), 0 0 18px rgba(0, 120, 212, 0.35);
+  transition: left 0.16s, top 0.16s, width 0.16s, height 0.16s;
+}
+#vs-logic-ring[hidden] { display: none !important; }
+
+/* 11. Clean Full-Page Visio Print / PDF Output */
+@media print {
+  @page {
+    margin: 0.35in;
+  }
+  body.visio-studio header.topbar,
+  body.visio-studio #vs-ribbon-shell,
+  body.visio-studio #vs-ruler-corner,
+  body.visio-studio #vs-ruler-h,
+  body.visio-studio #vs-ruler-v,
+  body.visio-studio .fc-stencil-dock,
+  body.visio-studio #fc-edge-sliders,
+  body.visio-studio #vs-right-pane,
+  body.visio-studio #vs-autoconnect,
+  body.visio-studio nav.tabbar,
+  body.visio-studio footer.statusbar,
+  body.visio-studio #menu,
+  body.visio-studio #inline-rte {
+    display: none !important;
+  }
+  body.visio-studio,
+  body.visio-studio #stage {
+    background: #ffffff !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+  body.visio-studio #vs-page-sheet {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
+
+/* Classic Microsoft Office Zoom Slider in Status Bar */
+body.visio-studio .statusbar .zoom-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  flex-shrink: 0;
+}
+body.visio-studio .statusbar .zoom-group button {
+  height: 20px !important;
+  min-width: 20px !important;
+  padding: 0 5px !important;
+  border-radius: 3px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+body.visio-studio .statusbar .zoom-group button:hover {
+  background: rgba(0, 0, 0, 0.07) !important;
+  color: var(--vs-blue) !important;
+}
+body.visio-studio[data-surface="black"] .statusbar .zoom-group button:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #77b5fe !important;
+}
+body.visio-studio.vs-touch .statusbar .zoom-group button {
+  height: 28px !important;
+  min-width: 28px !important;
+  font-size: 13px !important;
+}
+#vs-zoom-slider {
+  width: 84px;
+  height: 4px;
+  accent-color: var(--vs-blue);
+  cursor: pointer;
+  margin: 0 2px;
+}
+body.visio-studio.vs-touch #vs-zoom-slider {
+  width: 104px;
+  height: 6px;
+}
+body.visio-studio .statusbar #zoom-label {
+  min-width: 36px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+body.visio-studio .statusbar #zoom-label:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--vs-blue) !important;
+}
+
+@media (max-width: 820px) {
+  /* Keep Office titlebar strictly 1 clean row on narrow screens — redundant buttons live in the Ribbon & More menu */
+  body.visio-studio header.topbar .surface-field,
+  body.visio-studio header.topbar #undo,
+  body.visio-studio header.topbar #redo,
+  body.visio-studio header.topbar #fc-layers-btn,
+  body.visio-studio header.topbar #fc-color-chip,
+  body.visio-studio header.topbar .fc-color-chip-wrap,
+  body.visio-studio header.topbar #export-png,
+  body.visio-studio header.topbar #save-board {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #vs-tellme-wrap {
+    max-width: 150px;
+    min-width: 72px;
+  }
+  #vs-zoom-slider,
+  #vs-coords,
+  body.visio-studio .statusbar #live {
+    display: none !important;
+  }
+  body.visio-studio .fc-stencil-dock:not(.collapsed) {
+    top: auto !important;
+    left: 8px !important;
+    right: 54px !important;
+    bottom: 8px !important;
+    width: auto !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--vs-line) !important;
+    max-height: 44dvh !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #vs-tellme-wrap {
+    display: none !important;
+  }
+}
+
+/* On a narrow screen the bottom bar wraps: let it grow, and keep the page one screen. */
+@media (max-width: 820px) {
+  body.visio-studio .statusbar,
+  body.visio-studio.vs-touch .statusbar {
+    height: auto !important;
+    min-height: 34px !important;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-top: 4px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
+  }
+}
