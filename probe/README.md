@@ -7,15 +7,23 @@ machine that can reach the LAN, and the page calls it at
 No dependencies. Node 18 or later.
 
 ```sh
-node probe/probe.mjs            # http://127.0.0.1:7077
-PORT=8080 node probe/probe.mjs  # another port
+node probe/probe.mjs                          # http://127.0.0.1:7077
+PORT=8080 node probe/probe.mjs                # another port
+HOST=0.0.0.0 node probe/probe.mjs             # other machines may call it
 ```
 
-The server listens on `127.0.0.1` only, so other machines cannot use it. It
-sends `Access-Control-Allow-Origin: *`, so a page on another origin can call
+The server listens on `127.0.0.1` only by default, so other machines cannot use
+it. Set `HOST=0.0.0.0` to let a browser on another computer call it, for example
+when NetCraft runs on a NAS. Do this only on a trusted LAN: the probe has no
+password.
+
+It sends `Access-Control-Allow-Origin: *`, so a page on another origin can call
 it. A page served over `https://` can still be blocked by the browser from
-calling `http://127.0.0.1`; open the app from this computer or from the bundle.
-The **Probe…** window names that block when the call fails.
+calling `http://host:7077`; serve the page over HTTP inside the LAN, or put the
+probe behind HTTPS. The **Probe…** window names that block when the call fails.
+
+For Docker, QNAP and Synology, see
+[docs/CONTAINERS.md](../docs/CONTAINERS.md).
 
 `/health` reports whether the `ping` and `traceroute` programs are installed.
 Only `/ping` runs a real echo request.

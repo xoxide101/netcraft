@@ -21,8 +21,11 @@ import dns from 'node:dns';
 import os from 'node:os';
 import { execFile } from 'node:child_process';
 
-const VERSION = '0.1';
+const VERSION = '0.2';
 const PORT = Number(process.env.PORT) || 7077;
+// 127.0.0.1 by default: only this computer can call it. In a container, set
+// HOST=0.0.0.0 and publish the port, or the browser cannot reach the probe.
+const BIND = String(process.env.HOST || '127.0.0.1');
 const HOST_RE = /^[a-z0-9._:-]{1,253}$/i;
 const MAC_RE = /^[0-9a-f]{2}(?:[:-]?[0-9a-f]{2}){5}$/i;
 const isHost = (v) => typeof v === 'string' && HOST_RE.test(v) && !v.startsWith('-') && !v.includes('..');
@@ -600,7 +603,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`netcraft-probe ${VERSION} on http://127.0.0.1:${PORT}`);
+server.listen(PORT, BIND, () => {
+  console.log(`netcraft-probe ${VERSION} on http://${BIND}:${PORT}`);
   console.log('Endpoints: /health /ping /trace /dns /snmp /wol /tcp /http /tls /ssh /prom /promquery /promtargets /sweep /oids');
 });

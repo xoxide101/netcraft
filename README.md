@@ -12,7 +12,8 @@ Everything FlowCraft does still works: notes, shapes, links, sheets, undo,
 PNG/SVG export, boards and local save.
 
 **Start here:** [How to use NetCraft](docs/USE.md) ·
-[What the code does](docs/CODE.md) · [Open points](UNKNOWNS.md)
+[What the code does](docs/CODE.md) · [Run it in a container](docs/CONTAINERS.md) ·
+[Open points](UNKNOWNS.md)
 
 The map has three layers: a **room**, a **rack** and the **overall map**. The
 window shows the path `System › Room 1 › Rack room 1`. A person can filter the
@@ -76,6 +77,18 @@ folder.
 
 The scanner must have run at least once, so that `scan.state` has an answer.
 The scan job itself belongs to PluginsCraft; see its README.
+
+### Run it in a container
+
+`compose.yaml` starts a PHP and Apache container and serves both folders. See
+[docs/CONTAINERS.md](docs/CONTAINERS.md) for Docker, QNAP, Synology, a plain
+web server, the optional probe and the ports.
+
+```
+docker compose up -d
+```
+
+Open `http://your-host:8088/craft/netcraft/`.
 
 ## The object model
 

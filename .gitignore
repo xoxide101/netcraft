@@ -3,4 +3,5 @@ data/
 node_modules/
 build/
 shots/
+.env
 *.log

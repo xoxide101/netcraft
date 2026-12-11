@@ -14,7 +14,8 @@ python3 -m http.server 3000
 ```
 
 Open `http://localhost:3000/`. The NetCraft panel sits at the bottom right of
-the map.
+the map. To run it on a server, a QNAP or a Synology NAS, see
+[CONTAINERS.md](CONTAINERS.md).
 
 A scan needs PluginsCraft beside NetCraft:
 
@@ -210,8 +211,13 @@ node probe/probe.mjs
 ```
 
 The default address is `http://127.0.0.1:7077`. The **Probe…** window tests it.
-An `https` page may block the local `http` probe; use the local server or the
-bundle.
+On a server or NAS, set the address to that host, for example
+`http://192.168.1.20:7077`. `127.0.0.1` means your own computer. Run the probe
+with `HOST=0.0.0.0` so other machines can call it. See
+[CONTAINERS.md](CONTAINERS.md#8-the-probe).
+
+An `https` page may block the `http` probe; serve both over HTTPS, or use HTTP
+inside the LAN.
 
 `mcp/server.mjs --board <file>` gives an AI a small set of board tools. See
 [mcp/README.md](../mcp/README.md) and [API.md](API.md).

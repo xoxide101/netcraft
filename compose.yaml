@@ -1,0 +1,28 @@
+services:
+  web:
+    image: php:8.3-apache
+    container_name: netcraft-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8088}:80"
+    volumes:
+      - "${NETCRAFT_DIR:-.}:/var/www/html/craft/netcraft:ro"
+      - "${PLUGINSCRAFT_DIR:-../pluginscraft}:/var/www/html/craft/pluginscraft"
+    environment:
+      TZ: "${TZ:-UTC}"
+
+  probe:
+    profiles: ["probe"]
+    build:
+      context: .
+      dockerfile: deploy/probe.Dockerfile
+    container_name: netcraft-probe
+    restart: unless-stopped
+    ports:
+      - "${PROBE_PORT:-7077}:7077"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "7077"
+      TZ: "${TZ:-UTC}"
+    cap_add:
+      - NET_RAW
