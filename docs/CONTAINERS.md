@@ -294,7 +294,55 @@ sudo chown -R 33:33 /volume1/docker/netcraft/pluginscraft/data
 Allow TCP 8088 in DSM's firewall. DSM uses 5000 and 5001, so 8088 is usually
 free.
 
-## 7. Other NAS and Docker hosts
+## 7. CPU types: ARM, x86 and x86_64
+
+The images are multi-arch. Docker picks the image for the host CPU. You do not
+need `--platform` on a normal install.
+
+Check the CPU on the host:
+
+```
+uname -m
+docker version --format '{{.Server.Arch}}'
+```
+
+| `uname -m` | Docker name | Web container | Probe container |
+| --- | --- | --- | --- |
+| `x86_64` | `amd64` | Yes | Yes |
+| `aarch64` or `arm64` | `arm64` | Yes | Yes |
+| `armv7l` or `armv6l` | `arm` | Yes | Yes, but slow |
+| `i686` or `i386` | `386` | Yes | No Node image |
+
+- **x86_64** is the common Intel and AMD NAS CPU. Full support.
+- **arm64** is the common ARM NAS and Raspberry Pi 4 or 5 CPU. Full support.
+- **arm (32-bit)** is an older ARM CPU. The web page works. The probe image
+  exists, but Node and the 73 MB `wiregasm.wasm` are slow. Give the container
+  at least 1 GB of RAM; 2 GB is better.
+- **x86 (32-bit)** can run the web container, because `php:8.3-apache` has a
+  `386` image. Node 18, 20 and 22 have no `386` image, so the probe cannot run
+  in a container on this CPU. Run the probe on another computer, or use the
+  Node package from the NAS if it has one.
+- If Docker says "no matching manifest for linux/arm/v7", the image has no
+  build for that CPU. Use a 64-bit host, or use the web server of the NAS.
+
+If you build the probe on the NAS, it builds for that CPU. If you build on a PC
+for a NAS with another CPU, name the platform:
+
+```
+docker buildx build --platform linux/arm64 -f deploy/probe.Dockerfile -t netcraft-probe .
+```
+
+Then set `image: netcraft-probe` for the probe service. The platform must match
+the NAS. The same rule applies to `linux/amd64` and `linux/arm/v7`.
+
+QNAP and Synology:
+
+- Intel and AMD models are `x86_64`.
+- ARM models are `arm64` or `arm` (32-bit). Check `uname -m` over SSH, or the
+  CPU name in the model data sheet.
+- Old 32-bit x86 models can serve the page, but not the probe container.
+
+## 8. Other NAS and Docker hosts
 
 TrueNAS, Unraid, OpenMediaVault and a normal Linux host use the same
 `compose.yaml`:
@@ -303,10 +351,9 @@ TrueNAS, Unraid, OpenMediaVault and a normal Linux host use the same
 - set `NETCRAFT_DIR` and `PLUGINSCRAFT_DIR` to those paths;
 - import the file as a custom app, or run `docker compose up -d` over SSH.
 
-ARM NAS models also work: `php:8.3-apache` and `node:20-bookworm-slim` have
-arm64 images.
+ARM NAS models also work. See section 7 for the CPU table.
 
-## 8. The probe
+## 9. The probe
 
 The probe is a small Node server. It does the jobs a web page cannot do:
 ICMP ping, traceroute, SNMP, Wake-on-LAN and a few TCP/TLS tests.
@@ -320,7 +367,7 @@ ICMP ping, traceroute, SNMP, Wake-on-LAN and a few TCP/TLS tests.
 If ping fails but `/health` is true, the container cannot open a raw socket.
 Check that the service has `cap_add: [NET_RAW]` and that `ping` is installed.
 
-## 9. Ports
+## 10. Ports
 
 | Port | Use | Open to |
 | --- | --- | --- |
@@ -330,7 +377,7 @@ Check that the service has `cap_add: [NET_RAW]` and that `ping` is installed.
 
 You can change the web and probe ports in `.env`.
 
-## 10. Backup
+## 11. Backup
 
 - **Boards:** export a board file from NetCraft. The browser keeps the live
   copy, so a server backup does not save it.
@@ -338,7 +385,7 @@ You can change the web and probe ports in `.env`.
 - **Containers:** back up `compose.yaml` and `.env`.
 - **Probe:** no data.
 
-## 11. Problems and fixes
+## 12. Problems and fixes
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
@@ -351,8 +398,9 @@ You can change the web and probe ports in `.env`.
 | HTTPS page cannot call the probe | Mixed content | Serve the probe over HTTPS too |
 | `.wasm` will not load | Wrong MIME type | Send `application/wasm` |
 | Map loads but capture fails | `wiregasm.wasm` is missing | Check the file under `assets/wiregasm/` |
+| "no matching manifest" | No image build for this CPU | See section 7; use x86_64 or arm64, or the NAS web server |
 
-## 12. Security
+## 13. Security
 
 - NetCraft is a static page. It has no login of its own.
 - PluginsCraft has a token. Sign in on the same host.

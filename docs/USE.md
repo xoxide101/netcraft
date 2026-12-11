@@ -214,7 +214,7 @@ The default address is `http://127.0.0.1:7077`. The **Probe…** window tests it
 On a server or NAS, set the address to that host, for example
 `http://192.168.1.20:7077`. `127.0.0.1` means your own computer. Run the probe
 with `HOST=0.0.0.0` so other machines can call it. See
-[CONTAINERS.md](CONTAINERS.md#8-the-probe).
+[CONTAINERS.md](CONTAINERS.md#9-the-probe).
 
 An `https` page may block the `http` probe; serve both over HTTPS, or use HTTP
 inside the LAN.
